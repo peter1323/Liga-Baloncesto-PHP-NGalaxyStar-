@@ -154,6 +154,10 @@ button{
     cursor: pointer;
 }
 
+.noimprimir{
+    margin-top: 16px;
+}
+
 button:hover{
     background: #ff8a80;
     color: black;
@@ -162,6 +166,16 @@ button:hover{
 .resultado{
     white-space: nowrap;
     font-weight: bold;
+}
+
+/* El formulario de las estadísticas, que lleva una tabla dentro */
+.ancho{
+    width: auto;
+}
+
+.ancho td input{
+    width: 80px;
+    text-align: center;
 }
 
 /* Login y registro: se baja el recuadro para que se vea el nombre de la portada */
@@ -212,6 +226,11 @@ button:hover{
         font-size: 15px;
     }
 
+    .ancho td input{
+        width: 56px;
+        padding: 8px 4px;
+    }
+
     /* El panel va abajo para no tapar la cara al personaje */
     .panel{
         justify-content: flex-start;
@@ -226,7 +245,7 @@ button:hover{
     }
 
     /* En las demás páginas solo se ve el enlace al panel, que es el menú completo */
-    body:not(.panel) nav a:not(.inicio){
+    body:not(.panel) nav:not(.publico) a:not(.inicio){
         display: none;
     }
 
@@ -234,5 +253,36 @@ button:hover{
     body[style*="portada"]{
         background-size: 880px auto;
         background-position: top;
+    }
+}
+
+/* Al imprimir o guardar en PDF: solo la tabla, en negro sobre blanco para no gastar tinta */
+@media print{
+    nav, form, .error, .noimprimir{
+        display: none;
+    }
+
+    body{
+        background: white !important;
+        color: black;
+    }
+
+    main{
+        max-width: none;
+        margin: 0 auto;
+        padding: 0;
+        background: none;
+    }
+
+    th{
+        color: black;
+    }
+
+    .tabla{
+        overflow: visible;
+    }
+
+    tr{
+        break-inside: avoid;
     }
 }

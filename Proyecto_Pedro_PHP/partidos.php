@@ -1,12 +1,17 @@
 <?php
-    require "comprobarsesion.php";
+    // Esta página se puede ver sin iniciar sesión, pero solo para mirar
+    require "sesion.php";
     require "conexion.php";
     require "permisos.php";
 
+    $dentro=isset($_SESSION['id']);
+    $yo=$_SESSION['id'] ?? 0;
+    $admin=$_SESSION['admin'] ?? 0;
+
     // El presidente inscribe los partidos que su equipo juega en casa, y el administrador los de cualquiera
     $equipos=$conection->query("SELECT id,equipo FROM equipos ORDER BY equipo")->fetch_all(MYSQLI_ASSOC);
-    $mio=miequipo();
-    $locales=$_SESSION['admin'] ? $equipos : ($mio ? [$mio] : []);
+    $mio=$dentro ? miequipo() : null;
+    $locales=$admin ? $equipos : ($mio ? [$mio] : []);
 
     $titulo="Partidos";
     $fondo="14.jpg";
@@ -19,9 +24,9 @@
     if ($aviso=='empate') echo "<p class=\"error\">En baloncesto no hay empates, escriba el resultado después de la prórroga</p>";
     if ($aviso=='repetido') echo "<p class=\"error\">Ese partido ya está inscrito</p>";
 
-    if (!$locales) echo "<p>Para inscribir partidos, antes tiene que <a href=\"inscripci%C3%B3n.php\">inscribir su equipo</a></p>";
-    elseif (count($equipos)<2) echo "<p>Hacen falta dos equipos para inscribir un partido</p>";
-    else {
+    if ($dentro && !$locales) echo "<p>Para inscribir partidos, antes tiene que <a href=\"inscripci%C3%B3n.php\">inscribir su equipo</a></p>";
+    elseif ($dentro && count($equipos)<2) echo "<p>Hacen falta dos equipos para inscribir un partido</p>";
+    elseif ($dentro){
 ?>
     <!-- Formulario para inscribir un partido ya jugado -->
     <form method="post" action="insertpartido.php">
@@ -62,7 +67,7 @@
 <?php
     }
 
-    $partidos=$conection->query("SELECT p.*,l.equipo AS local,v.equipo AS visitante,l.idusuario FROM partidos p
+    $partidos=$conection->query("SELECT p.*,l.equipo AS local,v.equipo AS visitante,l.idusuario,v.idusuario AS idusuariov FROM partidos p
     inner JOIN equipos l on p.idlocal=l.id inner JOIN equipos v on p.idvisitante=v.id ORDER BY p.fecha DESC,p.id DESC");
 
     if ($partidos->num_rows==0) echo "<p>Aún no hay partidos</p>";
@@ -70,25 +75,36 @@
 ?>
     <div class="tabla">
         <table>
-            <tr><th>Fecha</th><th>Casa</th><th>Resultado</th><th>Visitante</th><th>Acciones</th></tr>
+            <tr><th>Fecha</th><th>Casa</th><th>Resultado</th><th>Visitante</th><?php if ($dentro) echo "<th class=\"noimprimir\">Acciones</th>"; ?></tr>
             <?php
                 foreach ($partidos as $fila) {
                     echo "<tr><td>".date('d/m/Y',strtotime($fila['fecha']))."</td><td>".htmlspecialchars($fila['local'])."</td>
-                    <td class=\"resultado\">".$fila['puntoslocal']." - ".$fila['puntosvisitante']."</td><td>".htmlspecialchars($fila['visitante'])."</td><td>";
+                    <td class=\"resultado\">".$fila['puntoslocal']." - ".$fila['puntosvisitante']."</td><td>".htmlspecialchars($fila['visitante'])."</td>";
+
+                    if ($dentro){
+                        echo "<td class=\"noimprimir\"><div class=\"acciones\">";
+
+                        // Cada presidente anota las estadísticas de su equipo, y el administrador las de los dos
+                        $enlace="anotarestadisticas.php?idpartido=".$fila['id']."&idequipo=";
+                        if ($admin || $fila['idusuario']==$yo) echo "<a href=\"$enlace".$fila['idlocal']."\">Anotar ".htmlspecialchars($fila['local'])."</a>";
+                        if ($admin || $fila['idusuariov']==$yo) echo "<a href=\"$enlace".$fila['idvisitante']."\">Anotar ".htmlspecialchars($fila['visitante'])."</a>";
+                    }
 
                     // Lo puede borrar quien lo puede inscribir: el equipo de casa o el administrador
-                    if ($_SESSION['admin'] || $fila['idusuario']==$_SESSION['id']){
+                    if ($admin || ($dentro && $fila['idusuario']==$yo)){
             ?>
-                        <form class="acciones" method="post" action="borrarpartido.php" onsubmit="return confirm('¿Borrar este partido? Cambiará la clasificación')">
+                        <form method="post" action="borrarpartido.php" onsubmit="return confirm('¿Borrar este partido y sus estadísticas? Cambiará la clasificación')">
                             <button name="id" value="<?= $fila['id'] ?>">Borrar</button>
                         </form>
             <?php
                     }
-                    echo "</td></tr>";
+                    if ($dentro) echo "</div></td>";
+                    echo "</tr>";
                 }
             ?>
         </table>
     </div>
+    <button class="noimprimir" onclick="print()">Imprimir o guardar en PDF</button>
 <?php
     }
     require "pie.php";

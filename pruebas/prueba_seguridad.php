@@ -30,10 +30,16 @@
         'tablaequipos.php','tablaentrenadores.php','errorinscri.php','cerrar.php',
         'borrarequipo.php','borrarentrenador.php','cambiarcontrasena.php','validarcontrasena.php',
         'gestionarusuarios.php','validarusuarios.php','jugadores.php','insertjugador.php','borrarjugador.php',
-        'partidos.php','insertpartido.php','borrarpartido.php','clasificacion.php'];
+        'insertpartido.php','borrarpartido.php','estadisticas.php','anotarestadisticas.php'];
     foreach ($paginas as $pagina) {
         $r=pedir($pagina);
         comprobar("$pagina pide iniciar sesión",$r['destino']=='login.php' && !str_contains($r['texto'],'</html>'));
+    }
+
+    // Estas se pueden ver sin iniciar sesión, pero sin formularios ni botones para cambiar nada
+    foreach (['partidos.php','clasificacion.php'] as $pagina) {
+        $texto=pedir($pagina)['texto'];
+        comprobar("$pagina se ve sin iniciar sesión, solo para mirar",str_contains($texto,'</html>') && !str_contains($texto,'<form') && !preg_match('/<b>(Warning|Notice|Fatal error|Deprecated)/',$texto));
     }
 
     $mal=pedir('validar.php',['usuario'=>'prueba','contraseña'=>'esta no es']);
@@ -51,7 +57,7 @@
     comprobar("La sesión no se puede usar desde otras webs",str_contains($bien['texto'],'SameSite=Lax'));
 
     foreach (['panel.php','inscripci%C3%B3n.php','inscripcionentrenador.php','tablaequipos.php','tablaentrenadores.php','cambiarcontrasena.php',
-        'jugadores.php?idequipo=1','partidos.php','clasificacion.php'] as $pagina) {
+        'jugadores.php?idequipo=1','partidos.php','clasificacion.php','estadisticas.php'] as $pagina) {
         $texto=pedir($pagina,null,$bien['cookie'])['texto'];
         comprobar("$pagina se ve entera y con menú",str_contains($texto,'</html>') && str_contains($texto,'<nav>') && !preg_match('/<b>(Warning|Notice|Fatal error|Deprecated)/',$texto));
     }

@@ -12,7 +12,7 @@
 </head>
 <body class="<?= $clase ?? '' ?>" style="background-image: url('<?= $fondo ?>')">
 
-<?php if (isset($_SESSION['usuario'])) require "menu.php"; ?>
+<?php if (($clase ?? '')!='entrada') require "menu.php"; // En el login y el registro no hay menú ?>
 
 <main>
     <h1><?= $titulo ?></h1>

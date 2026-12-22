@@ -70,7 +70,7 @@
                     <td>
                         <div class="acciones">
                             <a href="jugadores.php?idequipo=<?= $idequipo ?>&editar=<?= $fila['id'] ?>">Editar</a>
-                            <form method="post" action="borrarjugador.php" onsubmit="return confirm('¿Borrar este jugador?')">
+                            <form method="post" action="borrarjugador.php" onsubmit="return confirm('¿Borrar este jugador y sus estadísticas?')">
                                 <input type="hidden" name="idequipo" value="<?= $idequipo ?>">
                                 <button name="id" value="<?= $fila['id'] ?>">Borrar</button>
                             </form>

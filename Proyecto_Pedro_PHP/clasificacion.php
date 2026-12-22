@@ -1,5 +1,6 @@
 <?php
-    require "comprobarsesion.php";
+    // Esta página se puede ver sin iniciar sesión
+    require "sesion.php";
     require "conexion.php";
 
     $titulo="Clasificación";
@@ -31,5 +32,6 @@
         </table>
     </div>
     <p>Ganar da 2 puntos y perder 1. Los empates se deciden por la diferencia de puntos.</p>
+    <button class="noimprimir" onclick="print()">Imprimir o guardar en PDF</button>
 
 <?php require "pie.php"; ?>

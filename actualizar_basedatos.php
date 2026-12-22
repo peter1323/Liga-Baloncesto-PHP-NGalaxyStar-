@@ -1,7 +1,7 @@
 <?php
 
     // Pone al día una base de datos ngalaxystar que ya existía: cifra las contraseñas y crea
-    // el administrador y las tablas de jugadores y partidos.
+    // el administrador y las tablas de jugadores, partidos y estadísticas.
     // Si la base de datos se crea de cero con ngalaxystar.sql no hace falta: ya viene al día.
     //
     // Haga antes una copia de seguridad desde phpMyAdmin (Exportar): el cifrado no se puede deshacer.
@@ -64,6 +64,21 @@
       CONSTRAINT `partidos_ibfk_2` FOREIGN KEY (`idvisitante`) REFERENCES `equipos` (`id`) ON UPDATE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
 
+    // Al borrar un partido o un jugador se borran solas sus estadísticas
+    $conection->query("CREATE TABLE IF NOT EXISTS `estadisticas` (
+      `id` int(11) NOT NULL AUTO_INCREMENT,
+      `idpartido` int(11) NOT NULL,
+      `idjugador` int(11) NOT NULL,
+      `puntos` int(11) NOT NULL,
+      `rebotes` int(11) NOT NULL,
+      `asistencias` int(11) NOT NULL,
+      PRIMARY KEY (`id`),
+      UNIQUE KEY `jugadorpartido` (`idpartido`,`idjugador`),
+      KEY `idjugador` (`idjugador`),
+      CONSTRAINT `estadisticas_ibfk_1` FOREIGN KEY (`idpartido`) REFERENCES `partidos` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+      CONSTRAINT `estadisticas_ibfk_2` FOREIGN KEY (`idjugador`) REFERENCES `jugadores` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+
     // El número de jugadores ya no se escribe a mano: se cuentan los inscritos
     $conection->query("ALTER TABLE equipos DROP COLUMN IF EXISTS jugadoresplantilla");
-    echo "Tablas de jugadores y partidos listas\n";
+    echo "Tablas de jugadores, partidos y estadísticas listas\n";

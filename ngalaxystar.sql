@@ -234,6 +234,24 @@ CREATE TABLE `partidos` (
   CONSTRAINT `partidos_ibfk_1` FOREIGN KEY (`idlocal`) REFERENCES `equipos` (`id`) ON UPDATE CASCADE,
   CONSTRAINT `partidos_ibfk_2` FOREIGN KEY (`idvisitante`) REFERENCES `equipos` (`id`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Estructura de tabla para la tabla `estadisticas`
+--
+
+CREATE TABLE `estadisticas` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `idpartido` int(11) NOT NULL,
+  `idjugador` int(11) NOT NULL,
+  `puntos` int(11) NOT NULL,
+  `rebotes` int(11) NOT NULL,
+  `asistencias` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `jugadorpartido` (`idpartido`,`idjugador`),
+  KEY `idjugador` (`idjugador`),
+  CONSTRAINT `estadisticas_ibfk_1` FOREIGN KEY (`idpartido`) REFERENCES `partidos` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `estadisticas_ibfk_2` FOREIGN KEY (`idjugador`) REFERENCES `jugadores` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

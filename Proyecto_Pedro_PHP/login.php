@@ -19,5 +19,6 @@
     <?php if (isset($error)) echo "<p class=\"error\">$error</p>"; ?>
 
     <a href="registro.php">Registrarse</a>
+    <p>Ver sin entrar: <a href="clasificacion.php">Clasificación</a> · <a href="partidos.php">Partidos</a></p>
 
 <?php require "pie.php"; ?>

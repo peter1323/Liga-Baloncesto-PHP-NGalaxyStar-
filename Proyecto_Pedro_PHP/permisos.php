@@ -8,6 +8,15 @@
         }
     }
 
+    // El equipo del usuario, o null si no tiene
+    function miequipo(){
+        global $conection;
+        $consulta=$conection->prepare("SELECT * FROM equipos WHERE idusuario=?");
+        $consulta->bind_param("i",$_SESSION['id']);
+        $consulta->execute();
+        return $consulta->get_result()->fetch_assoc();
+    }
+
     // Busca un equipo que el usuario pueda tocar: el presidente solo el suyo y el administrador cualquiera.
     // Si no puede tocarlo se le manda a la página de error
     function buscarequipo($id){

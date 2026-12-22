@@ -159,6 +159,11 @@ button:hover{
     color: black;
 }
 
+.resultado{
+    white-space: nowrap;
+    font-weight: bold;
+}
+
 /* Login y registro: se baja el recuadro para que se vea el nombre de la portada */
 .entrada main{
     margin-top: 22vh;
@@ -213,7 +218,16 @@ button:hover{
     }
 
     .panel nav{
-        margin-bottom: 24px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: auto;
+        margin: 0 16px 24px;
+        font-size: 16px;
+    }
+
+    /* En las demás páginas solo se ve el enlace al panel, que es el menú completo */
+    body:not(.panel) nav a:not(.inicio){
+        display: none;
     }
 
     /* La portada se hace más pequeña para que quepa el nombre entero */

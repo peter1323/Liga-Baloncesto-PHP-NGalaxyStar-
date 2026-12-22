@@ -8,13 +8,10 @@
 
     // Un presidente solo puede tener un equipo: si ya lo tiene, se le abre para editarlo
     if ($id==0 && !$_SESSION['admin']){
-        $consulta=$conection->prepare("SELECT id FROM equipos WHERE idusuario=?");
-        $consulta->bind_param("i",$_SESSION['id']);
-        $consulta->execute();
-        $id=$consulta->get_result()->fetch_assoc()['id'] ?? 0;
+        $id=miequipo()['id'] ?? 0;
     }
 
-    $equipo=$id ? buscarequipo($id) : ['equipo'=>'','jugadoresplantilla'=>'','idciudad'=>0,'idusuario'=>0];
+    $equipo=$id ? buscarequipo($id) : ['equipo'=>'','idciudad'=>0,'idusuario'=>0];
 
     $titulo=$id ? "Editar equipo" : "Inscribir equipo";
     $fondo="11.jpg";
@@ -27,9 +24,6 @@
 
         <label for="nombreequipo">Ingrese nombre del equipo</label>
         <input type="text" id="nombreequipo" name="nombreequipo" maxlength="255" value="<?= htmlspecialchars($equipo['equipo']) ?>" required>
-
-        <label for="numero">Ingrese el número de jugadores que forman la plantilla</label>
-        <input type="number" min="10" max="15" placeholder="10-15" id="numero" name="numero" value="<?= $equipo['jugadoresplantilla'] ?>" required>
 
         <label for="ciudad">Elige la ciudad</label>
         <select name="idciudad" id="ciudad" required>

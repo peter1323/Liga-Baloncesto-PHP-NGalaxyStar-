@@ -85,7 +85,6 @@ INSERT INTO `entrenadores` (`id`, `entrenador1`, `entrenador2`, `idequipo`) VALU
 CREATE TABLE `equipos` (
   `id` int(11) NOT NULL,
   `equipo` varchar(255) NOT NULL,
-  `jugadoresplantilla` int(11) NOT NULL,
   `idusuario` int(11) NOT NULL,
   `idciudad` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -94,8 +93,8 @@ CREATE TABLE `equipos` (
 -- Volcado de datos para la tabla `equipos`
 --
 
-INSERT INTO `equipos` (`id`, `equipo`, `jugadoresplantilla`, `idusuario`, `idciudad`) VALUES
-(1, 'Real Madrid', 13, 1, 2);
+INSERT INTO `equipos` (`id`, `equipo`, `idusuario`, `idciudad`) VALUES
+(1, 'Real Madrid', 1, 2);
 
 -- --------------------------------------------------------
 
@@ -203,6 +202,38 @@ ALTER TABLE `entrenadores`
 ALTER TABLE `equipos`
   ADD CONSTRAINT `equipos_ibfk_1` FOREIGN KEY (`idusuario`) REFERENCES `usuarios` (`id`) ON UPDATE CASCADE,
   ADD CONSTRAINT `equipos_ibfk_2` FOREIGN KEY (`idciudad`) REFERENCES `ciudades` (`id`) ON UPDATE CASCADE;
+
+--
+-- Estructura de tabla para la tabla `jugadores`
+--
+
+CREATE TABLE `jugadores` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(255) NOT NULL,
+  `dorsal` int(11) NOT NULL,
+  `idequipo` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `dorsal` (`idequipo`,`dorsal`),
+  CONSTRAINT `jugadores_ibfk_1` FOREIGN KEY (`idequipo`) REFERENCES `equipos` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Estructura de tabla para la tabla `partidos`
+--
+
+CREATE TABLE `partidos` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `idlocal` int(11) NOT NULL,
+  `idvisitante` int(11) NOT NULL,
+  `fecha` date NOT NULL,
+  `puntoslocal` int(11) NOT NULL,
+  `puntosvisitante` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `partido` (`idlocal`,`idvisitante`,`fecha`),
+  KEY `idvisitante` (`idvisitante`),
+  CONSTRAINT `partidos_ibfk_1` FOREIGN KEY (`idlocal`) REFERENCES `equipos` (`id`) ON UPDATE CASCADE,
+  CONSTRAINT `partidos_ibfk_2` FOREIGN KEY (`idvisitante`) REFERENCES `equipos` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

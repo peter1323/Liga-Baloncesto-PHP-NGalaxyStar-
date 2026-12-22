@@ -29,7 +29,8 @@
     $paginas=['panel.php','inscripci%C3%B3n.php','inscripcionentrenador.php','insertinscripcion.php','inscrientre.php',
         'tablaequipos.php','tablaentrenadores.php','errorinscri.php','cerrar.php',
         'borrarequipo.php','borrarentrenador.php','cambiarcontrasena.php','validarcontrasena.php',
-        'gestionarusuarios.php','validarusuarios.php'];
+        'gestionarusuarios.php','validarusuarios.php','jugadores.php','insertjugador.php','borrarjugador.php',
+        'partidos.php','insertpartido.php','borrarpartido.php','clasificacion.php'];
     foreach ($paginas as $pagina) {
         $r=pedir($pagina);
         comprobar("$pagina pide iniciar sesión",$r['destino']=='login.php' && !str_contains($r['texto'],'</html>'));
@@ -49,7 +50,8 @@
 
     comprobar("La sesión no se puede usar desde otras webs",str_contains($bien['texto'],'SameSite=Lax'));
 
-    foreach (['panel.php','inscripci%C3%B3n.php','inscripcionentrenador.php','tablaequipos.php','tablaentrenadores.php','cambiarcontrasena.php'] as $pagina) {
+    foreach (['panel.php','inscripci%C3%B3n.php','inscripcionentrenador.php','tablaequipos.php','tablaentrenadores.php','cambiarcontrasena.php',
+        'jugadores.php?idequipo=1','partidos.php','clasificacion.php'] as $pagina) {
         $texto=pedir($pagina,null,$bien['cookie'])['texto'];
         comprobar("$pagina se ve entera y con menú",str_contains($texto,'</html>') && str_contains($texto,'<nav>') && !preg_match('/<b>(Warning|Notice|Fatal error|Deprecated)/',$texto));
     }
@@ -63,8 +65,13 @@
     comprobar("No se edita el equipo de otro",pedir('inscripci%C3%B3n.php?id=1',null,$bien['cookie'])['destino']=='errorinscri.php');
     comprobar("No se editan los entrenadores de otro",pedir('inscripcionentrenador.php?idequipo=1',null,$bien['cookie'])['destino']=='errorinscri.php');
 
-    $equipo=pedir('insertinscripcion.php',['nombreequipo'=>'Equipo de prueba','numero'=>99,'idusuario'=>0,'idciudad'=>0],$bien['cookie']);
-    comprobar("No se inscribe un equipo con 99 jugadores",$equipo['destino']=='errorinscri.php');
+    // Los datos de estas van mal a propósito, para que no se guarde nada ni aunque falle la comprobación
+    $jugador=pedir('insertjugador.php',['idequipo'=>1,'nombre'=>'Prueba','dorsal'=>100],$bien['cookie']);
+    comprobar("No se inscriben jugadores en el equipo de otro",$jugador['destino']=='errorinscri.php');
+    $partido=pedir('insertpartido.php',['idlocal'=>1,'idvisitante'=>1],$bien['cookie']);
+    comprobar("No se inscriben partidos en casa de otro",$partido['destino']=='errorinscri.php');
+    $equipo=pedir('insertinscripcion.php',['nombreequipo'=>' ','idciudad'=>1],$bien['cookie']);
+    comprobar("No se inscribe un equipo sin nombre",$equipo['destino']=='errorinscri.php');
 
     echo $fallos ? "\nHan fallado $fallos\n" : "\nTodo bien\n";
     exit($fallos ? 1 : 0);

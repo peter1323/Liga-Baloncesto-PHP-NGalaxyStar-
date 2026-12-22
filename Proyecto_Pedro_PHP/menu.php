@@ -5,6 +5,9 @@
     <a href="inscripcionentrenador.php">Inscribir entrenadores</a>
     <a href="tablaequipos.php">Ver equipos</a>
     <a href="tablaentrenadores.php">Ver entrenadores</a>
+    <a href="jugadores.php">Jugadores</a>
+    <a href="partidos.php">Partidos</a>
+    <a href="clasificacion.php">Clasificación</a>
     <?php if ($_SESSION['admin']) echo "<a href=\"gestionarusuarios.php\">Gestionar usuarios</a>"; ?>
     <a href="cambiarcontrasena.php">Cambiar contraseña</a>
     <a href="cerrar.php">Cerrar sesión</a>

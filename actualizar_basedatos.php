@@ -1,6 +1,7 @@
 <?php
 
-    // Pone al día una base de datos ngalaxystar que ya existía: cifra las contraseñas y crea el administrador.
+    // Pone al día una base de datos ngalaxystar que ya existía: cifra las contraseñas y crea
+    // el administrador y las tablas de jugadores y partidos.
     // Si la base de datos se crea de cero con ngalaxystar.sql no hace falta: ya viene al día.
     //
     // Haga antes una copia de seguridad desde phpMyAdmin (Exportar): el cifrado no se puede deshacer.
@@ -38,3 +39,31 @@
         $conection->query("UPDATE usuarios SET admin=1 ORDER BY id LIMIT 1");
     }
     echo "Administrador: ".$conection->query("SELECT usuario FROM usuarios WHERE admin=1")->fetch_row()[0]."\n";
+
+    $conection->query("CREATE TABLE IF NOT EXISTS `jugadores` (
+      `id` int(11) NOT NULL AUTO_INCREMENT,
+      `nombre` varchar(255) NOT NULL,
+      `dorsal` int(11) NOT NULL,
+      `idequipo` int(11) NOT NULL,
+      PRIMARY KEY (`id`),
+      UNIQUE KEY `dorsal` (`idequipo`,`dorsal`),
+      CONSTRAINT `jugadores_ibfk_1` FOREIGN KEY (`idequipo`) REFERENCES `equipos` (`id`) ON UPDATE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+
+    $conection->query("CREATE TABLE IF NOT EXISTS `partidos` (
+      `id` int(11) NOT NULL AUTO_INCREMENT,
+      `idlocal` int(11) NOT NULL,
+      `idvisitante` int(11) NOT NULL,
+      `fecha` date NOT NULL,
+      `puntoslocal` int(11) NOT NULL,
+      `puntosvisitante` int(11) NOT NULL,
+      PRIMARY KEY (`id`),
+      UNIQUE KEY `partido` (`idlocal`,`idvisitante`,`fecha`),
+      KEY `idvisitante` (`idvisitante`),
+      CONSTRAINT `partidos_ibfk_1` FOREIGN KEY (`idlocal`) REFERENCES `equipos` (`id`) ON UPDATE CASCADE,
+      CONSTRAINT `partidos_ibfk_2` FOREIGN KEY (`idvisitante`) REFERENCES `equipos` (`id`) ON UPDATE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+
+    // El número de jugadores ya no se escribe a mano: se cuentan los inscritos
+    $conection->query("ALTER TABLE equipos DROP COLUMN IF EXISTS jugadoresplantilla");
+    echo "Tablas de jugadores y partidos listas\n";

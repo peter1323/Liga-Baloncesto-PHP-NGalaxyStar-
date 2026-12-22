@@ -18,8 +18,11 @@ C:\xampp\php\php.exe actualizar_basedatos.php
 ```
 
 ## Quién puede hacer qué
-- **Presidente** (cualquiera que se registre): inscribe un equipo, el suyo, y solo puede editar o borrar ese equipo y sus entrenadores.
-- **Administrador**: puede tocar cualquier equipo y elegir su presidente. En **Gestionar usuarios** pone una contraseña nueva a quien la olvide y nombra a otros administradores. Al principio es Pedro.
+- **Presidente** (cualquiera que se registre): inscribe un equipo, el suyo, con sus entrenadores y hasta 15 jugadores, y los partidos que juega en casa. Solo puede cambiar lo de su equipo.
+- **Administrador**: puede tocar cualquier equipo o partido y elegir los presidentes. En **Gestionar usuarios** pone una contraseña nueva a quien la olvide y nombra a otros administradores. Al principio es Pedro.
+
+## La clasificación
+Se calcula sola con los partidos: 2 puntos por ganar y 1 por perder. Los empates se deciden por la diferencia de puntos. Un equipo que ya ha jugado no se puede borrar, porque cambiaría la clasificación de sus rivales.
 
 ## Cómo está organizado
 | Archivo | Qué hace |

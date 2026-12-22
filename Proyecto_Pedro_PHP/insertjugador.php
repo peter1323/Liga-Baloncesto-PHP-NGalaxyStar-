@@ -2,6 +2,7 @@
     require "comprobarsesion.php";
     require "conexion.php";
     require "permisos.php";
+    require "imagenes.php";
 
     //Para recoger los datos del formulario de los jugadores
     $id=(int)($_POST['id'] ?? 0);
@@ -18,9 +19,17 @@
         exit;
     }
 
+    $foto=leerimagen("foto");
+    if ($foto===false){
+        header("$volver&aviso=imagen");
+        exit;
+    }
+    $quitar=isset($_POST['quitar']) ? 1 : 0;
+
     if ($id){
-        $consulta=$conection->prepare("UPDATE jugadores SET nombre=?,dorsal=? WHERE id=? AND idequipo=?");
-        $consulta->bind_param("siii",$nombre,$dorsal,$id,$idequipo);
+        // La foto se cambia si llega una nueva, se borra si se ha marcado quitar, y si no se queda la que había
+        $consulta=$conection->prepare("UPDATE jugadores SET nombre=?,dorsal=?,foto=COALESCE(?,IF(?,NULL,foto)) WHERE id=? AND idequipo=?");
+        $consulta->bind_param("sisiii",$nombre,$dorsal,$foto,$quitar,$id,$idequipo);
     } else {
         // Una plantilla tiene como mucho 15 jugadores
         $consulta=$conection->prepare("SELECT COUNT(*) FROM jugadores WHERE idequipo=?");
@@ -30,8 +39,8 @@
             header("$volver&aviso=lleno");
             exit;
         }
-        $consulta=$conection->prepare("INSERT INTO jugadores (nombre,dorsal,idequipo) VALUES (?,?,?)");
-        $consulta->bind_param("sii",$nombre,$dorsal,$idequipo);
+        $consulta=$conection->prepare("INSERT INTO jugadores (nombre,dorsal,idequipo,foto) VALUES (?,?,?,?)");
+        $consulta->bind_param("siis",$nombre,$dorsal,$idequipo,$foto);
     }
 
     try {

@@ -86,7 +86,8 @@ CREATE TABLE `equipos` (
   `id` int(11) NOT NULL,
   `equipo` varchar(255) NOT NULL,
   `idusuario` int(11) NOT NULL,
-  `idciudad` int(11) NOT NULL
+  `idciudad` int(11) NOT NULL,
+  `escudo` mediumblob DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -212,6 +213,7 @@ CREATE TABLE `jugadores` (
   `nombre` varchar(255) NOT NULL,
   `dorsal` int(11) NOT NULL,
   `idequipo` int(11) NOT NULL,
+  `foto` mediumblob DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `dorsal` (`idequipo`,`dorsal`),
   CONSTRAINT `jugadores_ibfk_1` FOREIGN KEY (`idequipo`) REFERENCES `equipos` (`id`) ON UPDATE CASCADE

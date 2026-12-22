@@ -15,7 +15,7 @@
         $entrenador=$consulta->get_result()->fetch_assoc() ?? $entrenador;
     } else {
         // Los equipos que el usuario puede tocar y que aún no tienen entrenadores
-        $consulta=$conection->prepare("SELECT eq.* FROM equipos eq left JOIN entrenadores e on e.idequipo=eq.id
+        $consulta=$conection->prepare("SELECT eq.id,eq.equipo FROM equipos eq left JOIN entrenadores e on e.idequipo=eq.id
         WHERE e.id IS NULL AND (eq.idusuario=? OR ?)");
         $consulta->bind_param("ii",$_SESSION['id'],$_SESSION['admin']);
         $consulta->execute();

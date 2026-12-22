@@ -82,3 +82,8 @@
     // El número de jugadores ya no se escribe a mano: se cuentan los inscritos
     $conection->query("ALTER TABLE equipos DROP COLUMN IF EXISTS jugadoresplantilla");
     echo "Tablas de jugadores, partidos y estadísticas listas\n";
+
+    // Las imágenes se guardan en la base de datos, así van incluidas al exportarla
+    $conection->query("ALTER TABLE equipos ADD COLUMN IF NOT EXISTS escudo mediumblob DEFAULT NULL");
+    $conection->query("ALTER TABLE jugadores ADD COLUMN IF NOT EXISTS foto mediumblob DEFAULT NULL");
+    echo "Escudos y fotos listos\n";

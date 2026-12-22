@@ -3,6 +3,7 @@
     require "sesion.php";
     require "conexion.php";
     require "permisos.php";
+    require "imagenes.php";
 
     $dentro=isset($_SESSION['id']);
     $yo=$_SESSION['id'] ?? 0;
@@ -67,7 +68,8 @@
 <?php
     }
 
-    $partidos=$conection->query("SELECT p.*,l.equipo AS local,v.equipo AS visitante,l.idusuario,v.idusuario AS idusuariov FROM partidos p
+    $partidos=$conection->query("SELECT p.*,l.equipo AS local,v.equipo AS visitante,l.idusuario,v.idusuario AS idusuariov,
+    l.escudo IS NOT NULL AS tienel,v.escudo IS NOT NULL AS tienev FROM partidos p
     inner JOIN equipos l on p.idlocal=l.id inner JOIN equipos v on p.idvisitante=v.id ORDER BY p.fecha DESC,p.id DESC");
 
     if ($partidos->num_rows==0) echo "<p>Aún no hay partidos</p>";
@@ -78,8 +80,8 @@
             <tr><th>Fecha</th><th>Casa</th><th>Resultado</th><th>Visitante</th><?php if ($dentro) echo "<th class=\"noimprimir\">Acciones</th>"; ?></tr>
             <?php
                 foreach ($partidos as $fila) {
-                    echo "<tr><td>".date('d/m/Y',strtotime($fila['fecha']))."</td><td>".htmlspecialchars($fila['local'])."</td>
-                    <td class=\"resultado\">".$fila['puntoslocal']." - ".$fila['puntosvisitante']."</td><td>".htmlspecialchars($fila['visitante'])."</td>";
+                    echo "<tr><td>".date('d/m/Y',strtotime($fila['fecha']))."</td><td>".verimagen("equipo",$fila['idlocal'],$fila['tienel']).htmlspecialchars($fila['local'])."</td>
+                    <td class=\"resultado\">".$fila['puntoslocal']." - ".$fila['puntosvisitante']."</td><td>".verimagen("equipo",$fila['idvisitante'],$fila['tienev']).htmlspecialchars($fila['visitante'])."</td>";
 
                     if ($dentro){
                         echo "<td class=\"noimprimir\"><div class=\"acciones\">";

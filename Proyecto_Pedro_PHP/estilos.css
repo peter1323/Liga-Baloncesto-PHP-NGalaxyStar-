@@ -168,6 +168,29 @@ button:hover{
     font-weight: bold;
 }
 
+/* Los escudos y las fotos */
+td img{
+    width: 36px;
+    height: 36px;
+    margin-right: 8px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+form > img{
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.quitar{
+    font-weight: normal;
+}
+
+.quitar input{
+    width: auto;
+}
+
 /* El formulario de las estadísticas, que lleva una tabla dentro */
 .ancho{
     width: auto;

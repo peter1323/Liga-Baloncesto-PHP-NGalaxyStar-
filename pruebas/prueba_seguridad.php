@@ -42,6 +42,8 @@
         comprobar("$pagina se ve sin iniciar sesión, solo para mirar",str_contains($texto,'</html>') && !str_contains($texto,'<form') && !preg_match('/<b>(Warning|Notice|Fatal error|Deprecated)/',$texto));
     }
 
+    comprobar("Las fotos de los jugadores no se ven sin iniciar sesión",!str_contains(pedir('imagen.php?jugador=1')['texto'],'image/'));
+
     $mal=pedir('validar.php',['usuario'=>'prueba','contraseña'=>'esta no es']);
     comprobar("Una contraseña mala manda al error",$mal['destino']=='errorlogin.php');
     comprobar("Una contraseña mala no deja abrir el panel",pedir('panel.php',null,$mal['cookie'])['destino']=='login.php');

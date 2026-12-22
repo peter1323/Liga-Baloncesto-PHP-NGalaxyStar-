@@ -28,7 +28,8 @@
     // Sin iniciar sesión todas mandan al login y no siguen ejecutándose (no llegan a cerrar el html)
     $paginas=['panel.php','inscripci%C3%B3n.php','inscripcionentrenador.php','insertinscripcion.php','inscrientre.php',
         'tablaequipos.php','tablaentrenadores.php','errorinscri.php','cerrar.php',
-        'borrarequipo.php','borrarentrenador.php','cambiarcontrasena.php','validarcontrasena.php'];
+        'borrarequipo.php','borrarentrenador.php','cambiarcontrasena.php','validarcontrasena.php',
+        'gestionarusuarios.php','validarusuarios.php'];
     foreach ($paginas as $pagina) {
         $r=pedir($pagina);
         comprobar("$pagina pide iniciar sesión",$r['destino']=='login.php' && !str_contains($r['texto'],'</html>'));
@@ -51,6 +52,11 @@
     foreach (['panel.php','inscripci%C3%B3n.php','inscripcionentrenador.php','tablaequipos.php','tablaentrenadores.php','cambiarcontrasena.php'] as $pagina) {
         $texto=pedir($pagina,null,$bien['cookie'])['texto'];
         comprobar("$pagina se ve entera y con menú",str_contains($texto,'</html>') && str_contains($texto,'<nav>') && !preg_match('/<b>(Warning|Notice|Fatal error|Deprecated)/',$texto));
+    }
+
+    // Las páginas del administrador mandan al panel a los demás
+    foreach (['gestionarusuarios.php','validarusuarios.php'] as $pagina) {
+        comprobar("$pagina es solo para el administrador",pedir($pagina,null,$bien['cookie'])['destino']=='panel.php');
     }
 
     // El equipo 1 es el Real Madrid, de Pedro

@@ -1,5 +1,13 @@
 <?php
 
+    // Para las páginas del administrador: a los demás los manda al panel
+    function soloadmin(){
+        if (!$_SESSION['admin']){
+            header("location:panel.php");
+            exit;
+        }
+    }
+
     // Busca un equipo que el usuario pueda tocar: el presidente solo el suyo y el administrador cualquiera.
     // Si no puede tocarlo se le manda a la página de error
     function buscarequipo($id){

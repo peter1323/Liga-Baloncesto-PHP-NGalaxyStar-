@@ -19,7 +19,7 @@ C:\xampp\php\php.exe actualizar_basedatos.php
 
 ## Quién puede hacer qué
 - **Presidente** (cualquiera que se registre): inscribe un equipo, el suyo, y solo puede editar o borrar ese equipo y sus entrenadores.
-- **Administrador**: puede tocar cualquier equipo y elegir su presidente. Al principio es Pedro. Para nombrar a otro, pon un 1 en su columna `admin` de la tabla `usuarios` en phpMyAdmin.
+- **Administrador**: puede tocar cualquier equipo y elegir su presidente. En **Gestionar usuarios** pone una contraseña nueva a quien la olvide y nombra a otros administradores. Al principio es Pedro.
 
 ## Cómo está organizado
 | Archivo | Qué hace |

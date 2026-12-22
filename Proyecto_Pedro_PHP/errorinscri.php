@@ -6,6 +6,6 @@
     $fondo="12.jpg";
     require "cabecera.php";
 ?>
-    <p>Revise que ha rellenado todo y que no estaba ya inscrito</p>
+    <p>Revise que ha rellenado todo, que no estaba ya inscrito y que el equipo es suyo</p>
 
 <?php require "pie.php"; ?>

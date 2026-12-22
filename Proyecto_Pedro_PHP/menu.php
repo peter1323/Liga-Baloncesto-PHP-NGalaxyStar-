@@ -5,5 +5,6 @@
     <a href="inscripcionentrenador.php">Inscribir entrenadores</a>
     <a href="tablaequipos.php">Ver equipos</a>
     <a href="tablaentrenadores.php">Ver entrenadores</a>
+    <a href="cambiarcontrasena.php">Cambiar contraseña</a>
     <a href="cerrar.php">Cerrar sesión</a>
 </nav>

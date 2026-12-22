@@ -106,19 +106,20 @@ INSERT INTO `equipos` (`id`, `equipo`, `jugadoresplantilla`, `idusuario`, `idciu
 CREATE TABLE `usuarios` (
   `id` int(11) NOT NULL,
   `usuario` varchar(255) NOT NULL,
-  `contraseña` varchar(255) NOT NULL
+  `contraseña` varchar(255) NOT NULL,
+  `admin` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `usuarios`
 --
 
-INSERT INTO `usuarios` (`id`, `usuario`, `contraseña`) VALUES
-(1, 'Pedro', '$2y$10$GpLPJD3RJI/JhRvgLsbIPONv6PjYYlVLPMDvkQIdAXzUuTVex9Bge'),
-(2, 'Jorge', '$2y$10$9LyhdFxbtx.6jKW5GqGysuCPrxZr5/dx69/VeissZb5bKqioab1o.'),
-(3, 'Raul', '$2y$10$8BauZZOUfPYnLaMkOYBzJO2FqgnH3SV1y05AB0dZIPb8FkUK.ccNy'),
-(4, 'prueba', '$2y$10$jbh0fXBd7IkDOU/.DGtMyej4IPwHJQ8V6tv0ZxQ2/rltWFPJ/1CZy'),
-(5, 'Elena', '$2y$10$xGtW92fKSvA9.U.q0y/O4.IpaseewKgWU/K97pYK/kPW7vGhVJm1G');
+INSERT INTO `usuarios` (`id`, `usuario`, `contraseña`, `admin`) VALUES
+(1, 'Pedro', '$2y$10$GpLPJD3RJI/JhRvgLsbIPONv6PjYYlVLPMDvkQIdAXzUuTVex9Bge', 1),
+(2, 'Jorge', '$2y$10$9LyhdFxbtx.6jKW5GqGysuCPrxZr5/dx69/VeissZb5bKqioab1o.', 0),
+(3, 'Raul', '$2y$10$8BauZZOUfPYnLaMkOYBzJO2FqgnH3SV1y05AB0dZIPb8FkUK.ccNy', 0),
+(4, 'prueba', '$2y$10$jbh0fXBd7IkDOU/.DGtMyej4IPwHJQ8V6tv0ZxQ2/rltWFPJ/1CZy', 0),
+(5, 'Elena', '$2y$10$xGtW92fKSvA9.U.q0y/O4.IpaseewKgWU/K97pYK/kPW7vGhVJm1G', 0);
 
 --
 -- Índices para tablas volcadas

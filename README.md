@@ -11,17 +11,22 @@ Necesitas [XAMPP](https://www.apachefriends.org/es/) con PHP 8.1 o superior.
 5. Regístrate o usa el usuario del archivo `usuario y contraseña para prueba.txt`.
 
 ### Si ya tenías la base de datos de antes
-No la vuelvas a importar. Haz una copia desde phpMyAdmin (**Exportar**) y ejecuta una vez, desde la carpeta del proyecto, este comando para cifrar las contraseñas:
+No la vuelvas a importar. Haz una copia desde phpMyAdmin (**Exportar**) y ejecuta una vez, desde la carpeta del proyecto, este comando para ponerla al día:
 
 ```
-C:\xampp\php\php.exe cifrar_contrasenas.php
+C:\xampp\php\php.exe actualizar_basedatos.php
 ```
+
+## Quién puede hacer qué
+- **Presidente** (cualquiera que se registre): inscribe un equipo, el suyo, y solo puede editar o borrar ese equipo y sus entrenadores.
+- **Administrador**: puede tocar cualquier equipo y elegir su presidente. Al principio es Pedro. Para nombrar a otro, pon un 1 en su columna `admin` de la tabla `usuarios` en phpMyAdmin.
 
 ## Cómo está organizado
 | Archivo | Qué hace |
 |---|---|
 | `conexion.php` | La conexión con la base de datos |
 | `sesion.php` y `comprobarsesion.php` | Abren la sesión y mandan al login a quien no ha entrado |
+| `permisos.php` | Comprueba que el equipo es del usuario antes de tocarlo |
 | `cabecera.php`, `menu.php` y `pie.php` | Lo que se repite en todas las páginas |
 | `estilos.css` | El diseño |
 

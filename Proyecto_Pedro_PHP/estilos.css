@@ -122,6 +122,43 @@ th{
     color: orange;
 }
 
+/* El buscador y los botones de cada fila */
+.buscador{
+    display: flex;
+}
+
+.buscador input[type=submit]{
+    width: auto;
+    margin: 0;
+}
+
+.acciones{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.acciones form{
+    width: auto;
+    margin: 0;
+}
+
+button{
+    padding: 6px 12px;
+    border: 1px solid #ff8a80;
+    border-radius: 6px;
+    background: none;
+    color: #ff8a80;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #ff8a80;
+    color: black;
+}
+
 /* Login y registro: se baja el recuadro para que se vea el nombre de la portada */
 .entrada main{
     margin-top: 22vh;

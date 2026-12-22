@@ -45,6 +45,13 @@
     comprobar("El usuario de prueba entra",$bien['destino']=='panel.php');
     comprobar("El usuario de prueba abre el panel",str_contains(pedir('panel.php',null,$bien['cookie'])['texto'],'</html>'));
 
+    comprobar("La sesión no se puede usar desde otras webs",str_contains($bien['texto'],'SameSite=Lax'));
+
+    foreach (['panel.php','inscripci%C3%B3n.php','inscripcionentrenador.php','tablaequipos.php','tablaentrenadores.php'] as $pagina) {
+        $texto=pedir($pagina,null,$bien['cookie'])['texto'];
+        comprobar("$pagina se ve entera y con menú",str_contains($texto,'</html>') && str_contains($texto,'<nav>') && !preg_match('/<b>(Warning|Notice|Fatal error|Deprecated)/',$texto));
+    }
+
     $equipo=pedir('insertinscripcion.php',['nombreequipo'=>'Equipo de prueba','numero'=>99,'idusuario'=>0,'idciudad'=>0],$bien['cookie']);
     comprobar("No se inscribe un equipo con 99 jugadores",$equipo['destino']=='errorinscri.php');
 

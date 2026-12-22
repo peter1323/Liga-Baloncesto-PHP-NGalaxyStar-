@@ -1,58 +1,23 @@
-<html>
-<head>
-<style>
-            body{
-                background-image: url('portada.jpg');
-                background-repeat: no-repeat;
-                background-size: cover;
-                color: whitesmoke;
-                text-shadow: 2px 2px 2px black;
-            }
-            form{
-                justify-content: center;
-                width: 98.9%;
-                text-align: center;
-                margin-top: 200px;
-                margin-left: 1.5%;
-                 
-            }
-            .tamaño{
-                font-size: 25px;
-                color: orangered; 
-                text-shadow: 2px 2px 2px black; 
-            }
-            .tamañoo{
-                font-size: 25px;
-                color: whitesmoke;
-                text-decoration: none;
-                text-shadow: 2px 2px 2px black; 
-            }
-           
-                </style>
-</head>
-<body>
+<?php
+    $titulo="Inicie sesión";
+    $fondo=$fondo ?? "portada.jpg";
+    $clase="entrada";
+    require "cabecera.php";
+?>
     <!-- fomulario para hacer login -->
-    
-    <form method="post" action="validar.php" >
+    <form method="post" action="validar.php">
 
-        <h1>Inicie sesión</h1>
-            
-        <b class="tamaño">Introduzca  Usuario</b>
-            <p></p>
-        <input type="text" placeholder="Su nombre" name="usuario" required>
-            <p></p>
-            
-        <b class="tamaño">Introduzca contraseña</b>
-            <p></p>
-        <input type="password" placeholder="Contraseña" name="contraseña" required>
-            <p></p>
+        <label for="usuario">Introduzca Usuario</label>
+        <input type="text" placeholder="Su nombre" id="usuario" name="usuario" autocomplete="username" required>
 
-        <a href="registro.php" class="tamañoo">Registrarse</a>
-            <p></p>
-            
-        <input type="submit" value="enviar">
-        
+        <label for="contraseña">Introduzca contraseña</label>
+        <input type="password" placeholder="Contraseña" id="contraseña" name="contraseña" autocomplete="current-password" required>
+
+        <input type="submit" value="Entrar">
     </form>
-        
-</body>
-</html>
+
+    <?php if (isset($error)) echo "<p class=\"error\">$error</p>"; ?>
+
+    <a href="registro.php">Registrarse</a>
+
+<?php require "pie.php"; ?>

@@ -1,13 +1,10 @@
 <?php
-
-    session_start();
+    require "sesion.php";
+    require "conexion.php";
 
     // Se recogen los datos del formulario de login
     $usuario=$_POST['usuario'] ?? '';
     $contraseña=$_POST['contraseña'] ?? '';
-
-    //Se conecta con la base de datos en mi caso NGALAXYSTAR
-    $conection=mysqli_connect("localhost","root","","ngalaxystar");
 
     //Se busca al usuario. El ? evita que lo que escriba se ejecute como codigo SQL
     $consulta=$conection->prepare("SELECT usuario,contraseña FROM usuarios WHERE usuario=?");

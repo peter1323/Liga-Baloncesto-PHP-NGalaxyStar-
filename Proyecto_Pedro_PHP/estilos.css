@@ -1,0 +1,187 @@
+/* El diseño de todas las páginas. El fondo de cada una se pone en su $fondo */
+
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    display: flow-root;
+    min-height: 100vh;
+    background: #0b1020 center / cover no-repeat fixed;
+    color: whitesmoke;
+    font: 18px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+a{
+    color: gold;
+}
+
+/* El menú de arriba */
+nav{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+nav a{
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+nav a:hover{
+    background: gold;
+    color: black;
+}
+
+/* El recuadro oscuro para que el texto se lea encima de las fotos */
+main{
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    margin: 48px auto;
+    padding: 24px 32px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.75);
+    text-align: center;
+}
+
+h1{
+    margin: 0;
+    font-size: 28px;
+}
+
+/* Los formularios */
+form{
+    display: grid;
+    gap: 6px;
+    width: 340px;
+    max-width: 100%;
+    margin: 16px auto;
+    text-align: left;
+}
+
+label{
+    margin-top: 10px;
+    color: orange;
+    font-weight: bold;
+}
+
+input, select{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid gray;
+    border-radius: 6px;
+    background: white;
+    color: black;
+    font: inherit;
+}
+
+input[type=submit]{
+    margin-top: 18px;
+    border: 0;
+    background: orangered;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+input[type=submit]:hover{
+    background: gold;
+}
+
+:focus-visible{
+    outline: 3px solid gold;
+    outline-offset: 2px;
+}
+
+.error{
+    color: #ff8a80;
+    font-weight: bold;
+}
+
+/* Las tablas: si no caben en el móvil se deslizan hacia los lados */
+.tabla{
+    margin-top: 16px;
+    overflow-x: auto;
+}
+
+table{
+    border-collapse: collapse;
+}
+
+th, td{
+    padding: 10px 16px;
+    border-bottom: 1px solid dimgray;
+}
+
+th{
+    color: orange;
+}
+
+/* Login y registro: se baja el recuadro para que se vea el nombre de la portada */
+.entrada main{
+    margin-top: 22vh;
+}
+
+/* El panel de control: el menú en grande y en columna */
+.panel{
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+}
+
+.panel main{
+    margin-bottom: 16px;
+}
+
+.panel nav{
+    flex-direction: column;
+    width: 340px;
+    max-width: calc(100% - 32px);
+    margin: 0 auto 48px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.panel .inicio{
+    display: none;
+}
+
+/* En pantallas anchas el panel va a la izquierda para no tapar al personaje */
+@media (min-width: 800px){
+    .panel main, .panel nav{
+        width: 280px;
+        margin-left: 4%;
+    }
+}
+
+/* Móvil */
+@media (max-width: 600px){
+    main{
+        padding: 20px 16px;
+    }
+
+    th, td{
+        padding: 8px 6px;
+        font-size: 15px;
+    }
+
+    /* El panel va abajo para no tapar la cara al personaje */
+    .panel{
+        justify-content: flex-start;
+    }
+
+    .panel nav{
+        margin-bottom: 24px;
+    }
+
+    /* La portada se hace más pequeña para que quepa el nombre entero */
+    body[style*="portada"]{
+        background-size: 880px auto;
+        background-position: top;
+    }
+}

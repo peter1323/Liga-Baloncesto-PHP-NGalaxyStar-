@@ -10,7 +10,7 @@
     // Desde el navegador no se puede ejecutar
     if (PHP_SAPI!='cli') exit;
 
-    $conection=mysqli_connect("localhost","root","","ngalaxystar");
+    require __DIR__."/Proyecto_Pedro_PHP/conexion.php";
 
     // La contraseña cifrada ocupa 60 letras y antes solo cabían 16.
     // También se quita la norma de que dos usuarios no podían tener la misma

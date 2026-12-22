@@ -1,62 +1,29 @@
-<html>
-    <head>
-    <style>
-            body{
-                background-image: url('portada.jpg');
-                background-repeat: no-repeat;
-                background-size: cover;
-                color: whitesmoke;
-            }
-            form{
-                justify-content: center;
-                width: 100%;
-                text-align: center;
-                margin-top: 200px;
-                 
-            }
-            .tamaño{
-                font-size: 25px;
-                color: orangered; 
-            }
-            .tamañoo{
-                font-size: 25px;
-                color: skyblue;
-            }
-            .color{
-                color: red;
-            }
-           
-                </style>
-    </head>
-    
-<body>
-        <!-- Formulario para registrarse -->
+<?php
+    $titulo="Regístrese";
+    $fondo="portada.jpg";
+    $clase="entrada";
+    require "cabecera.php";
 
-    <form method="post" action="registrovalidar.php" >
-        <h1>Regístrese</h1>
+    // Si el registro ha fallado se explica el motivo
+    $error=$_GET['error'] ?? '';
+?>
+    <!-- Formulario para registrarse -->
+    <form method="post" action="registrovalidar.php">
 
-        <b class="tamaño">Introduzca  nombre de Presidente</b>
-            <br>
-        <input type="text" placeholder="Su nombre" name="presidente" required>
-            <p></p>
+        <label for="presidente">Introduzca nombre de Presidente</label>
+        <input type="text" placeholder="Su nombre" id="presidente" name="presidente" maxlength="255" autocomplete="username" required>
 
-        <b class="tamaño">Ingrese la contraseña que quiere usar</b>
-            <br>
-        <input type="password" placeholder="Contraseña" name="password" required>
+        <label for="password">Ingrese la contraseña que quiere usar</label>
+        <input type="password" placeholder="Contraseña" id="password" name="password" autocomplete="new-password" required>
 
-        <p></p>
-            
         <input type="submit" value="Registrar">
-
-        <?php
-            // Si el registro ha fallado se explica el motivo
-            $error=$_GET['error'] ?? '';
-            if ($error=='repetido') echo "<h1 class=\"color\">Ese nombre de Presidente ya está registrado</h1>";
-            if ($error=='datos') echo "<h1 class=\"color\">Rellene el nombre y la contraseña</h1>";
-        ?>
     </form>
 
-</body>
-</html>
+    <?php
+        if ($error=='repetido') echo "<p class=\"error\">Ese nombre de Presidente ya está registrado</p>";
+        if ($error=='datos') echo "<p class=\"error\">Rellene el nombre y la contraseña</p>";
+    ?>
 
+    <a href="login.php">Volver a iniciar sesión</a>
 
+<?php require "pie.php"; ?>

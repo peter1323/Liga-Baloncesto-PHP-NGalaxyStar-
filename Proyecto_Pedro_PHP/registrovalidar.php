@@ -10,8 +10,7 @@
         exit;
     }
 
-    //Para conectarse a la base de datos
-    $conection=mysqli_connect("localhost","root","","ngalaxystar");
+    require "conexion.php";
 
     // La contraseña se guarda cifrada con BCrypt
     $cifrada=password_hash($contraseña,PASSWORD_BCRYPT);

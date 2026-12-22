@@ -46,6 +46,7 @@
 
         if (isset($_SESSION['usuario'])==false){ 
           header("location:login.php");
+          exit;
       }
   ?>
     
@@ -66,9 +67,10 @@
 
             $sql=$conection->query($consulta);
 
+            // htmlspecialchars hace que los datos salgan como texto y no se ejecuten como codigo
             while($fila=$sql->fetch_array()){
 
-              echo "<tr class=\"echos\"><td>".$fila['entrenador1']."</td><td>".$fila['entrenador2']."</td><td>".$fila['equipo']."</td></tr>";
+              echo "<tr class=\"echos\"><td>".htmlspecialchars($fila['entrenador1'])."</td><td>".htmlspecialchars($fila['entrenador2'])."</td><td>".htmlspecialchars($fila['equipo'])."</td></tr>";
 
             };
 

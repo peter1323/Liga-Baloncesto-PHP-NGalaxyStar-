@@ -1,39 +1,31 @@
-<html>
-    <head>
-        <style>
-        .color{
-            color: red; 
-        }
-        </style>
-    </head>
-    
-<body>
+<?php
 
-    <?php
+    //recoge los datos del formulario de registro
+    $nombre=trim($_POST['presidente'] ?? '');
+    $contraseña=$_POST['password'] ?? '';
 
-        // Este if sirve para que nadie pueda entrar sin registrarse
+    // El nombre no puede estar vacio ni pasar de lo que cabe en la base de datos
+    if ($nombre=='' || $contraseña=='' || mb_strlen($nombre)>255){
+        header("location:registro.php?error=datos");
+        exit;
+    }
 
-        if (isset($_SESSION['usuario'])==false){ 
-            header("location:login.php");
-        }
-        //Para conectarse a la base de datos
-            $conection=mysqli_connect("localhost","root","","ngalaxystar");
+    //Para conectarse a la base de datos
+    $conection=mysqli_connect("localhost","root","","ngalaxystar");
 
-        //recoge los datos del formulario de registro
-            $nombre=$_POST['presidente'];
-            $contraseña=$_POST['password'];
+    // La contraseña se guarda cifrada con BCrypt
+    $cifrada=password_hash($contraseña,PASSWORD_BCRYPT);
 
-        //La consulta para insertar en la tabla usuarios los datos del registro
-            $consulta="INSERT INTO usuarios( usuario, contraseña) 
-            VALUES ('$nombre','$contraseña')";
+    //La consulta para insertar en la tabla usuarios los datos del registro
+    $consulta=$conection->prepare("INSERT INTO usuarios (usuario,contraseña) VALUES (?,?)");
+    $consulta->bind_param("ss",$nombre,$cifrada);
 
+    try {
+        $consulta->execute();
         //Lo que pasa si se registra con exito
-            $resultado=mysqli_query($conection,$consulta);
-
-                echo "".header("location:login.php")."";
-
-            mysqli_close($conection);
-    ?>   
-
-</body>
-</html>
+        header("location:login.php");
+    } catch (mysqli_sql_exception $e) {
+        // 1062 es el error de dato repetido: ya hay un usuario con ese nombre
+        if ($e->getCode()!=1062) throw $e;
+        header("location:registro.php?error=repetido");
+    }

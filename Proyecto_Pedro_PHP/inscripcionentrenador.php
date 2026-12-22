@@ -37,6 +37,7 @@
 
         if (isset($_SESSION['usuario'])==false){ 
             header("location:login.php");
+            exit;
         }
     ?>
     
@@ -52,7 +53,7 @@
                     $consulta=$conection->query("SELECT * FROM equipos");
                     while($filas=$consulta->fetch_array()) {
 
-                    echo "<option value='" .$filas['id']."'>".$filas['equipo']."</option>";
+                    echo "<option value='" .$filas['id']."'>".htmlspecialchars($filas['equipo'])."</option>";
                     }
                     ?>
             </select>

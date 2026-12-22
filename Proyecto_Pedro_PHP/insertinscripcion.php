@@ -28,23 +28,36 @@
 
             if (isset($_SESSION['usuario'])==false){ 
                 header("location:login.php");
+                exit;
             }
 
             // para conectar con la base de datos
             $conection=mysqli_connect("localhost","root","","ngalaxystar");
 
             //Para recoger los datos del formulario de los equipos
-            $nombre=$_POST['nombreequipo'];
-            $numerop=$_POST['numero'];
-            $usuarioo=$_POST['idusuario'];
-            $ciudades=$_POST['idciudad'];
+            $nombre=trim($_POST['nombreequipo'] ?? '');
+            $numerop=(int)($_POST['numero'] ?? 0);
+            $usuarioo=(int)($_POST['idusuario'] ?? 0);
+            $ciudades=(int)($_POST['idciudad'] ?? 0);
+
+            // Se comprueba aqui tambien porque los limites del formulario se pueden saltar
+            if ($nombre=='' || mb_strlen($nombre)>255 || $numerop<10 || $numerop>15){
+                header("location:errorinscri.php");
+                exit;
+            }
 
             //La consulta para insertar los datos en la tabla de la base de datos
-            $consulta="INSERT INTO equipos (equipo,jugadoresplantilla,idusuario,idciudad)
-            VALUES ('$nombre','$numerop','$usuarioo','$ciudades')";
+            $consulta=$conection->prepare("INSERT INTO equipos (equipo,jugadoresplantilla,idusuario,idciudad)
+            VALUES (?,?,?,?)");
+            $consulta->bind_param("siii",$nombre,$numerop,$usuarioo,$ciudades);
 
             //Segun si se registre o no bien la inscripción te pondra exito al inscribir o te mandara a una pagina de error al inscribir
-            $resultado=mysqli_query($conection,$consulta) or die("".header("location:errorinscri.php")."");
+            try {
+                $consulta->execute();
+            } catch (mysqli_sql_exception $e) {
+                header("location:errorinscri.php");
+                exit;
+            }
 
             echo "Inscripción de equipo con exito";
 

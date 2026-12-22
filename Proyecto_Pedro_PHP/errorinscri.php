@@ -32,9 +32,11 @@
 
         if (isset($_SESSION['usuario'])==false){ 
             header("location:login.php");
+            exit;
         }
         // Te muestra error al inscribir
         echo "Error en la inscripción <p></p>" ;
+        echo "Revise que ha rellenado todo y que no estaba ya inscrito <p></p>" ;
 
         // Un enlace que te vuelve al panel de control 
         echo "<a  class=\"color\" href=\"panel.php\">Click para volver al panel de control </a>";

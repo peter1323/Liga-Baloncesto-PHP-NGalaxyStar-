@@ -1,55 +1,31 @@
-<html>
-<head>
-    <style>
-        h1{
-            justify-content: center;
-                width: 100%;
-                text-align: center;
-                margin-top: 10px;  
-        }
-        .color{
-            color: red; 
-        }
-    </style>
-</head>
-<body>
+<?php
 
-    <?php
+    session_start();
 
-        // Este if sirve para que nadie pueda entrar sin registrarse
-        if (isset($_SESSION['usuario'])==false){ 
-                include("login.php");
-            }
+    // Se recogen los datos del formulario de login
+    $usuario=$_POST['usuario'] ?? '';
+    $contraseña=$_POST['contraseña'] ?? '';
 
-        // Se recogen los datos del formulario de login
-        $usuario=$_POST['usuario'];
-        $contraseña=$_POST['contraseña'];
+    //Se conecta con la base de datos en mi caso NGALAXYSTAR
+    $conection=mysqli_connect("localhost","root","","ngalaxystar");
 
-        session_start();
-        $_SESSION['usuario']=$usuario;
+    //Se busca al usuario. El ? evita que lo que escriba se ejecute como codigo SQL
+    $consulta=$conection->prepare("SELECT usuario,contraseña FROM usuarios WHERE usuario=?");
+    $consulta->bind_param("s",$usuario);
+    $consulta->execute();
+    $fila=$consulta->get_result()->fetch_assoc();
 
-        //Se conecta con la base de datos en mi caso NGALAXYSTAR
-        $conection=mysqli_connect("localhost","root","","ngalaxystar");
+    mysqli_close($conection);
 
-        //La consulta que queremos que haga a la base de datos y como queremos que la utilice
-        $consulta="SELECT*FROM usuarios where usuario='$usuario' and contraseña='$contraseña'"; 
-        $resultado=mysqli_query($conection,$consulta);
+    //Este if compara la contraseña con la cifrada: si coincide te manda al panel de control y sino a la pagina de error
+    if($fila && password_verify($contraseña,$fila['contraseña'])){
+        // Se cambia el identificador de la sesión para que nadie pueda reutilizar uno anterior
+        session_regenerate_id(true);
+        $_SESSION['usuario']=$fila['usuario'];
+        header("location:panel.php");
 
-        $filas=mysqli_num_rows($resultado);
+    }else{
 
-        //Este if lo que hace es mandarte al panel de control o menu si estas bien registrado o sino te manda a una pagina que te pone error al hacer login
-        if($filas){
-            header("location:panel.php");
+        header("location:errorlogin.php");
 
-        }else{
-    
-            header("location:errorlogin.php");
-            
-        }
-
-        mysqli_free_result($resultado);
-        mysqli_close($conection);
-    ?>
-
-</body>
-</html>
+    }

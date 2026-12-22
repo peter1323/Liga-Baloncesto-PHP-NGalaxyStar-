@@ -22,6 +22,9 @@
                 font-size: 25px;
                 color: skyblue;
             }
+            .color{
+                color: red;
+            }
            
                 </style>
     </head>
@@ -44,6 +47,13 @@
         <p></p>
             
         <input type="submit" value="Registrar">
+
+        <?php
+            // Si el registro ha fallado se explica el motivo
+            $error=$_GET['error'] ?? '';
+            if ($error=='repetido') echo "<h1 class=\"color\">Ese nombre de Presidente ya está registrado</h1>";
+            if ($error=='datos') echo "<h1 class=\"color\">Rellene el nombre y la contraseña</h1>";
+        ?>
     </form>
 
 </body>

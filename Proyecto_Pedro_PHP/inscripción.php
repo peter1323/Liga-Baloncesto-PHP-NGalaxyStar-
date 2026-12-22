@@ -33,6 +33,7 @@
 
             if (isset($_SESSION['usuario'])==false){ 
                 header("location:login.php");
+                exit;
             }
     ?>
         <!-- Este formulario recoge los datos para inscribir a los equipos en la liga NGALAXYSTAR -->
@@ -55,7 +56,7 @@
                         $consulta=$conection->query("SELECT * FROM ciudades");
                         while($filas=$consulta->fetch_array()) {
 
-                        echo "<option value='".$filas['id']."'>".$filas['ciudad']."</option>";
+                        echo "<option value='".$filas['id']."'>".htmlspecialchars($filas['ciudad'])."</option>";
                         }
                     ?>
 
@@ -71,7 +72,7 @@
                         $consulta=$conection->query("SELECT * FROM usuarios");
                         while($filas=$consulta->fetch_array()) {
 
-                        echo "<option value='".$filas['id']."'>".$filas['usuario']."</option>";
+                        echo "<option value='".$filas['id']."'>".htmlspecialchars($filas['usuario'])."</option>";
                         }
                     ?>
 

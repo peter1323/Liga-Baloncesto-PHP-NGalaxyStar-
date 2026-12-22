@@ -106,7 +106,7 @@ INSERT INTO `equipos` (`id`, `equipo`, `jugadoresplantilla`, `idusuario`, `idciu
 CREATE TABLE `usuarios` (
   `id` int(11) NOT NULL,
   `usuario` varchar(255) NOT NULL,
-  `contraseña` varchar(16) NOT NULL
+  `contraseña` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -114,11 +114,11 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id`, `usuario`, `contraseña`) VALUES
-(1, 'Pedro', 'Alumno10'),
-(2, 'Jorge', 'Alumno11'),
-(3, 'Raul', 'Alumno09'),
-(4, 'prueba', 'prueba123'),
-(5, 'Elena', 'Alumno01');
+(1, 'Pedro', '$2y$10$GpLPJD3RJI/JhRvgLsbIPONv6PjYYlVLPMDvkQIdAXzUuTVex9Bge'),
+(2, 'Jorge', '$2y$10$9LyhdFxbtx.6jKW5GqGysuCPrxZr5/dx69/VeissZb5bKqioab1o.'),
+(3, 'Raul', '$2y$10$8BauZZOUfPYnLaMkOYBzJO2FqgnH3SV1y05AB0dZIPb8FkUK.ccNy'),
+(4, 'prueba', '$2y$10$jbh0fXBd7IkDOU/.DGtMyej4IPwHJQ8V6tv0ZxQ2/rltWFPJ/1CZy'),
+(5, 'Elena', '$2y$10$xGtW92fKSvA9.U.q0y/O4.IpaseewKgWU/K97pYK/kPW7vGhVJm1G');
 
 --
 -- Índices para tablas volcadas
@@ -156,8 +156,7 @@ ALTER TABLE `equipos`
 --
 ALTER TABLE `usuarios`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `usuario` (`usuario`),
-  ADD UNIQUE KEY `contraseña` (`contraseña`);
+  ADD UNIQUE KEY `usuario` (`usuario`);
 
 --
 -- AUTO_INCREMENT de las tablas volcadas

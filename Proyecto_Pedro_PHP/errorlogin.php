@@ -32,14 +32,6 @@
 
 <body>
 
-    <?php
-        // Este if sirve para que nadie pueda entrar sin registrarse
-        session_start();
-
-        if (isset($_SESSION['usuario'])==false){ 
-            header("location:login.php");
-        }
-    ?>
     <!-- Este formulario  es una copia clavada al de la página de login-->
     <form method="post" action="validar.php" >
         <h1>Inicie sesión</h1>

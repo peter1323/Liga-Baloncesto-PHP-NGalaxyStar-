@@ -34,6 +34,7 @@
 
         if (isset($_SESSION['usuario'])==false){ 
             header("location:login.php");
+            exit;
         }
     ?>
         <!-- Aqui se encuentran los enlaces a las distintas páginas del proyecto -->

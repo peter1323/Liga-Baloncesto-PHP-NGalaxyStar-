@@ -1,0 +1,52 @@
+<?php
+
+    // Comprueba la seguridad de la web en marcha. No guarda nada en la base de datos.
+    //     C:\xampp\php\php.exe pruebas\prueba_seguridad.php http://localhost/proyecto_Pedro
+
+    $web=$argv[1] ?? "http://localhost/proyecto_Pedro";
+    $fallos=0;
+
+    // Pide una página y devuelve a donde redirige, lo que enseña y la cookie de la sesión
+    function pedir($pagina,$datos=null,$cookie=''){
+        global $web;
+        $curl=curl_init("$web/$pagina");
+        curl_setopt_array($curl,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_HEADER=>true,CURLOPT_COOKIE=>$cookie]);
+        if ($datos!==null) curl_setopt($curl,CURLOPT_POSTFIELDS,http_build_query($datos));
+        $texto=curl_exec($curl);
+        if ($texto===false) exit("No se puede abrir $web: ".curl_error($curl)."\n");
+        preg_match('/^location: *(\S+)/mi',$texto,$destino);
+        preg_match_all('/^set-cookie: *([^;\s]+)/mi',$texto,$cookies);
+        return ['destino'=>$destino[1] ?? '','texto'=>$texto,'cookie'=>end($cookies[1]) ?: $cookie];
+    }
+
+    function comprobar($que,$bien){
+        global $fallos;
+        echo ($bien ? "BIEN   " : "FALLO  ").$que."\n";
+        if (!$bien) $fallos++;
+    }
+
+    // Sin iniciar sesión todas mandan al login y no siguen ejecutándose (no llegan a cerrar el html)
+    $paginas=['panel.php','inscripci%C3%B3n.php','inscripcionentrenador.php','insertinscripcion.php','inscrientre.php',
+        'tablaequipos.php','tablaentrenadores.php','errorinscri.php','cerrar.php'];
+    foreach ($paginas as $pagina) {
+        $r=pedir($pagina);
+        comprobar("$pagina pide iniciar sesión",$r['destino']=='login.php' && !str_contains($r['texto'],'</html>'));
+    }
+
+    $mal=pedir('validar.php',['usuario'=>'prueba','contraseña'=>'esta no es']);
+    comprobar("Una contraseña mala manda al error",$mal['destino']=='errorlogin.php');
+    comprobar("Una contraseña mala no deja abrir el panel",pedir('panel.php',null,$mal['cookie'])['destino']=='login.php');
+
+    $sql=pedir('validar.php',['usuario'=>"x' or 1=1 -- ",'contraseña'=>'x']);
+    comprobar("No se entra con código SQL",$sql['destino']=='errorlogin.php');
+
+    // El usuario de prueba que viene en ngalaxystar.sql
+    $bien=pedir('validar.php',['usuario'=>'prueba','contraseña'=>'prueba123']);
+    comprobar("El usuario de prueba entra",$bien['destino']=='panel.php');
+    comprobar("El usuario de prueba abre el panel",str_contains(pedir('panel.php',null,$bien['cookie'])['texto'],'</html>'));
+
+    $equipo=pedir('insertinscripcion.php',['nombreequipo'=>'Equipo de prueba','numero'=>99,'idusuario'=>0,'idciudad'=>0],$bien['cookie']);
+    comprobar("No se inscribe un equipo con 99 jugadores",$equipo['destino']=='errorinscri.php');
+
+    echo $fallos ? "\nHan fallado $fallos\n" : "\nTodo bien\n";
+    exit($fallos ? 1 : 0);

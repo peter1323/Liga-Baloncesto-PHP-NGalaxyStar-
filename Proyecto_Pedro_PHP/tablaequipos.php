@@ -45,7 +45,7 @@
         </table>
     </div>
 
-    <?php if (isset($_GET['aviso'])) echo "<p class=\"error\">No se puede borrar un equipo que ya ha jugado partidos</p>"; ?>
+    <?php if (isset($_GET['aviso'])) echo "<p class=\"error\">No se puede borrar un equipo que tiene partidos, jugados o en el calendario</p>"; ?>
     <?php if ($sql->num_rows==0) echo "<p>No se ha encontrado nada</p>"; ?>
 
 <?php require "pie.php"; ?>

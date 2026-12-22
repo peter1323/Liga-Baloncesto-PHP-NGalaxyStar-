@@ -7,10 +7,10 @@
     $idequipo=(int)($_GET['idequipo'] ?? 0);
     $equipo=buscarequipo($idequipo);
 
-    // El partido tiene que ser uno de los que ha jugado ese equipo
+    // El partido tiene que ser uno de los que ya ha jugado ese equipo
     $consulta=$conection->prepare("SELECT p.*,l.equipo AS local,v.equipo AS visitante FROM partidos p
     inner JOIN equipos l on p.idlocal=l.id inner JOIN equipos v on p.idvisitante=v.id
-    WHERE p.id=? AND ? IN (p.idlocal,p.idvisitante)");
+    WHERE p.id=? AND ? IN (p.idlocal,p.idvisitante) AND p.puntoslocal IS NOT NULL");
     $consulta->bind_param("ii",$idpartido,$idequipo);
     $consulta->execute();
     $partido=$consulta->get_result()->fetch_assoc();

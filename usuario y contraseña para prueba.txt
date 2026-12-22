@@ -1,2 +1,7 @@
+Presidente
 Usuario: prueba
-Contraseña:prueba123
+Contraseña: prueba123
+
+Administrador
+Usuario: admin
+Contraseña: admin

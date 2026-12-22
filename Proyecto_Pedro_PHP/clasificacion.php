@@ -15,9 +15,9 @@
     COALESCE(SUM(p.favor<p.contra),0) AS perdidos,COALESCE(SUM(p.favor),0) AS favor,COALESCE(SUM(p.contra),0) AS contra,
     COALESCE(SUM(p.favor-p.contra),0) AS diferencia,COUNT(p.favor)+COALESCE(SUM(p.favor>p.contra),0) AS puntos
     FROM equipos e left JOIN (
-        SELECT idlocal AS idequipo,puntoslocal AS favor,puntosvisitante AS contra FROM partidos
+        SELECT idlocal AS idequipo,puntoslocal AS favor,puntosvisitante AS contra FROM partidos WHERE puntoslocal IS NOT NULL
         UNION ALL
-        SELECT idvisitante,puntosvisitante,puntoslocal FROM partidos
+        SELECT idvisitante,puntosvisitante,puntoslocal FROM partidos WHERE puntoslocal IS NOT NULL
     ) p on p.idequipo=e.id
     GROUP BY e.id ORDER BY puntos DESC,diferencia DESC,favor DESC,e.equipo");
 ?>

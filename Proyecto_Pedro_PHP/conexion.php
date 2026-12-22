@@ -6,5 +6,5 @@
         $conection->set_charset("utf8mb4");
     } catch (mysqli_sql_exception $e) {
         http_response_code(500);
-        exit("No se puede conectar con la base de datos. Compruebe que MySQL está encendido en XAMPP.");
+        exit("No se puede conectar con la base de datos. Compruebe que MySQL está encendido en XAMPP y que ha importado ngalaxystar.sql.");
     }

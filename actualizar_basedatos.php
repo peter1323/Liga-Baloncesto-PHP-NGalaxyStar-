@@ -87,3 +87,8 @@
     $conection->query("ALTER TABLE equipos ADD COLUMN IF NOT EXISTS escudo mediumblob DEFAULT NULL");
     $conection->query("ALTER TABLE jugadores ADD COLUMN IF NOT EXISTS foto mediumblob DEFAULT NULL");
     echo "Escudos y fotos listos\n";
+
+    // Los partidos del calendario no tienen puntos hasta que se juegan
+    $conection->query("ALTER TABLE partidos MODIFY puntoslocal int(11) DEFAULT NULL, MODIFY puntosvisitante int(11) DEFAULT NULL,
+    ADD COLUMN IF NOT EXISTS jornada int(11) DEFAULT NULL");
+    echo "Calendario listo\n";

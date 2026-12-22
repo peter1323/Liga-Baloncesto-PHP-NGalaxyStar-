@@ -119,7 +119,8 @@ INSERT INTO `usuarios` (`id`, `usuario`, `contraseña`, `admin`) VALUES
 (2, 'Jorge', '$2y$10$9LyhdFxbtx.6jKW5GqGysuCPrxZr5/dx69/VeissZb5bKqioab1o.', 0),
 (3, 'Raul', '$2y$10$8BauZZOUfPYnLaMkOYBzJO2FqgnH3SV1y05AB0dZIPb8FkUK.ccNy', 0),
 (4, 'prueba', '$2y$10$jbh0fXBd7IkDOU/.DGtMyej4IPwHJQ8V6tv0ZxQ2/rltWFPJ/1CZy', 0),
-(5, 'Elena', '$2y$10$xGtW92fKSvA9.U.q0y/O4.IpaseewKgWU/K97pYK/kPW7vGhVJm1G', 0);
+(5, 'Elena', '$2y$10$xGtW92fKSvA9.U.q0y/O4.IpaseewKgWU/K97pYK/kPW7vGhVJm1G', 0),
+(6, 'admin', '$2y$10$kS7GZXnRXYFwpJWK7hhUWOnuuF8awSopkk1TaNwr5pRgXV.YreI16', 1);
 
 --
 -- Índices para tablas volcadas
@@ -228,8 +229,9 @@ CREATE TABLE `partidos` (
   `idlocal` int(11) NOT NULL,
   `idvisitante` int(11) NOT NULL,
   `fecha` date NOT NULL,
-  `puntoslocal` int(11) NOT NULL,
-  `puntosvisitante` int(11) NOT NULL,
+  `puntoslocal` int(11) DEFAULT NULL,
+  `puntosvisitante` int(11) DEFAULT NULL,
+  `jornada` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `partido` (`idlocal`,`idvisitante`,`fecha`),
   KEY `idvisitante` (`idvisitante`),

@@ -30,7 +30,8 @@
         'tablaequipos.php','tablaentrenadores.php','errorinscri.php','cerrar.php',
         'borrarequipo.php','borrarentrenador.php','cambiarcontrasena.php','validarcontrasena.php',
         'gestionarusuarios.php','validarusuarios.php','jugadores.php','insertjugador.php','borrarjugador.php',
-        'insertpartido.php','borrarpartido.php','estadisticas.php','anotarestadisticas.php'];
+        'insertpartido.php','borrarpartido.php','estadisticas.php','anotarestadisticas.php',
+        'calendario.php','generarcalendario.php'];
     foreach ($paginas as $pagina) {
         $r=pedir($pagina);
         comprobar("$pagina pide iniciar sesión",$r['destino']=='login.php' && !str_contains($r['texto'],'</html>'));
@@ -65,7 +66,7 @@
     }
 
     // Las páginas del administrador mandan al panel a los demás
-    foreach (['gestionarusuarios.php','validarusuarios.php'] as $pagina) {
+    foreach (['gestionarusuarios.php','validarusuarios.php','calendario.php','generarcalendario.php'] as $pagina) {
         comprobar("$pagina es solo para el administrador",pedir($pagina,null,$bien['cookie'])['destino']=='panel.php');
     }
 
